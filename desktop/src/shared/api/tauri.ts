@@ -3,6 +3,7 @@ import {
   activateRateLimit,
   parseRateLimitHint,
 } from "@/shared/api/relayRateLimitGate";
+import type { AgentUsageSummary } from "@/shared/api/agentUsageTypes";
 import type {
   AddChannelMembersInput,
   AddChannelMembersResult,
@@ -925,6 +926,10 @@ export async function getManagedAgentLog(pubkey: string, lineCount?: number) {
     content: response.content,
     logPath: response.log_path,
   };
+}
+
+export async function getAgentUsageDashboard(): Promise<AgentUsageSummary[]> {
+  return invokeTauri<AgentUsageSummary[]>("get_agent_usage_dashboard");
 }
 
 export async function discoverGitBashPrerequisite(): Promise<GitBashPrerequisite | null> {
