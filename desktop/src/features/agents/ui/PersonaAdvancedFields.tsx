@@ -102,7 +102,10 @@ export function PersonaAdvancedFields({
             />
           </div>
           <p className="text-xs text-muted-foreground">
-            How many conversations each running instance handles at once (1–32).
+            Default for newly created or respawned instances (1–32). Existing
+            instances keep their own worker count. Each worker can run a
+            provider turn concurrently, so use 1 for subscription-backed models
+            unless you deliberately need more.
           </p>
         </div>
       </div>

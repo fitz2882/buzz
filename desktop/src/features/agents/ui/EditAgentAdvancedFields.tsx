@@ -176,6 +176,11 @@ export function EditAgentAdvancedFields({
             value={parallelism}
           />
         </div>
+        <p className="text-xs text-muted-foreground">
+          This is the instance&apos;s actual worker count. Each worker can run a
+          provider turn concurrently; keep this at 1 for subscription-backed
+          models unless you deliberately need parallel conversations.
+        </p>
       </div>
 
       {/* Relay URL: intentionally no editor. The legacy per-record relay pin

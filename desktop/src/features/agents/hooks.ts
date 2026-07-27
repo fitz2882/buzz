@@ -30,6 +30,7 @@ import {
   getBakedBuildEnvKeys,
   getChannelMembers,
   getManagedAgentLog,
+  getAgentUsageDashboard,
   getRuntimeFileConfig,
   installAcpRuntime,
   listManagedAgents,
@@ -107,6 +108,7 @@ export const personasQueryKey = ["personas"] as const;
 export const acpRuntimesQueryKey = ["acp-runtimes"] as const;
 export const acpAuthMethodsQueryKey = ["acp-auth-methods"] as const;
 export const managedAgentPrereqsQueryKey = ["managed-agent-prereqs"] as const;
+export const agentUsageDashboardQueryKey = ["agent-usage-dashboard"] as const;
 export const backendProvidersQueryKey = ["backend-providers"] as const;
 export const gitBashPrerequisiteQueryKey = ["git-bash-prerequisite"] as const;
 
@@ -865,6 +867,16 @@ export function useManagedAgentLogQuery(
     retry: false,
     staleTime: 3_000,
     refetchInterval: pubkey ? 30_000 : false,
+  });
+}
+
+export function useAgentUsageDashboardQuery() {
+  return useQuery({
+    queryKey: agentUsageDashboardQueryKey,
+    queryFn: getAgentUsageDashboard,
+    retry: false,
+    staleTime: 10_000,
+    refetchInterval: 30_000,
   });
 }
 

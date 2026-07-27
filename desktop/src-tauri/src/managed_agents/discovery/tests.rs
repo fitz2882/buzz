@@ -142,6 +142,17 @@ fn explicit_path_resolution_ignores_non_executable_files() {
 }
 
 #[test]
+fn release_command_search_prefers_bundled_executable() {
+    let workspace = vec![PathBuf::from("/source/target/release")];
+    let current = vec![PathBuf::from("/cwd/target/release")];
+    let bundled = PathBuf::from("/Applications/Buzz.app/Contents/MacOS");
+
+    let dirs = super::ordered_command_search_dirs(workspace, current, Some(bundled.clone()), true);
+
+    assert_eq!(dirs.first(), Some(&bundled));
+}
+
+#[test]
 fn classifies_available_when_adapter_found() {
     let (status, cmd, path) = classify_runtime(
         Some(("goose", PathBuf::from("/usr/local/bin/goose"))),

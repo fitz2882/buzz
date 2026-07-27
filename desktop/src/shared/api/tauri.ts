@@ -36,6 +36,7 @@ import type {
   InstallRuntimeResult,
   GitBashPrerequisite,
   RuntimeConfigSurface,
+  AgentUsageSummary,
 } from "@/shared/api/types";
 
 export * from "@/shared/api/tauriChannels";
@@ -909,6 +910,10 @@ export async function getManagedAgentLog(pubkey: string, lineCount?: number) {
     content: response.content,
     logPath: response.log_path,
   };
+}
+
+export async function getAgentUsageDashboard(): Promise<AgentUsageSummary[]> {
+  return invokeTauri<AgentUsageSummary[]>("get_agent_usage_dashboard");
 }
 
 export async function discoverGitBashPrerequisite(): Promise<GitBashPrerequisite | null> {

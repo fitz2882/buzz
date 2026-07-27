@@ -485,6 +485,25 @@ export type ManagedAgentLog = {
   logPath: string;
 };
 
+export type AgentUsageSummary = {
+  pubkey: string;
+  name: string;
+  model: string | null;
+  parallelism: number;
+  isRunning: boolean;
+  lastStartedAt: string | null;
+  promptCount: number;
+  promptBytes: number;
+  /** Approximation only: measured prompt UTF-8 bytes divided by four. */
+  estimatedPromptTokens: number;
+  peakPromptBytes: number;
+  sessionStartCount: number;
+  largePromptCount: number;
+  retryCount: number;
+  quotaLimitCount: number;
+  sampledLogLines: number;
+};
+
 export type CancelManagedAgentTurnResult = {
   status: "sent" | "no_active_turn";
 };

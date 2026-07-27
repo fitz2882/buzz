@@ -36,5 +36,9 @@ fi
 mkdir -p "$BINARIES_DIR"
 for bin in "${SIDECARS[@]}"; do
     cp "$SRC_DIR/${bin}${EXE}" "$BINARIES_DIR/${bin}-${TARGET}${EXE}"
+    # Existing Tauri validation stubs may be non-executable. `cp` overwrites
+    # their contents without reliably replacing the destination mode, so make
+    # the bundled sidecar executable explicitly.
+    chmod +x "$BINARIES_DIR/${bin}-${TARGET}${EXE}"
 done
 echo "Sidecars bundled for $TARGET"
