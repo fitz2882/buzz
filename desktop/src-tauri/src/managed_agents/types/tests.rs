@@ -51,6 +51,10 @@ fn managed_agent_record_without_auth_tag_deserializes() {
     assert_eq!(record.auth_tag, None);
     assert_eq!(record.avatar_url, None);
     assert_eq!(record.pubkey, "abcd1234");
+    assert_eq!(
+        record.parallelism, 1,
+        "legacy records without an explicit worker count must use the conservative default"
+    );
 }
 
 /// Agent records WITH an auth_tag round-trip correctly through serde.

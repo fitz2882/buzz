@@ -495,23 +495,50 @@ fn profile_target_dirs(root: &Path) -> [PathBuf; 2] {
     }
 }
 
-fn command_search_dirs() -> Vec<PathBuf> {
-    let mut dirs = profile_target_dirs(&workspace_root_dir()).to_vec();
-    if let Ok(current_dir) = std::env::current_dir() {
-        dirs.extend(profile_target_dirs(&current_dir));
+fn ordered_command_search_dirs(
+    workspace_dirs: Vec<PathBuf>,
+    current_dirs: Vec<PathBuf>,
+    exe_parent: Option<PathBuf>,
+    prefer_exe_parent: bool,
+) -> Vec<PathBuf> {
+    let mut dirs = Vec::new();
+    if prefer_exe_parent {
+        dirs.extend(exe_parent.clone());
+    }
+    dirs.extend(workspace_dirs);
+    dirs.extend(current_dirs);
+    if !prefer_exe_parent {
+        dirs.extend(exe_parent);
     }
 
-    dirs.extend(
-        std::env::current_exe()
-            .ok()
-            .and_then(|path| path.parent().map(Path::to_path_buf)),
-    );
     dirs.into_iter().fold(Vec::new(), |mut unique, dir| {
         if !unique.contains(&dir) {
             unique.push(dir);
         }
         unique
     })
+}
+
+fn command_search_dirs() -> Vec<PathBuf> {
+    let workspace_dirs = profile_target_dirs(&workspace_root_dir()).to_vec();
+    let current_dirs = std::env::current_dir()
+        .ok()
+        .map(|dir| profile_target_dirs(&dir).to_vec())
+        .unwrap_or_default();
+    let exe_parent = std::env::current_exe()
+        .ok()
+        .and_then(|path| path.parent().map(Path::to_path_buf));
+
+    // Installed release builds must be self-contained: prefer the binaries next
+    // to buzz-desktop in Contents/MacOS over any source checkout that happens to
+    // remain on the machine. Development builds still prefer freshly compiled
+    // target binaries so `just dev` retains its existing behavior.
+    ordered_command_search_dirs(
+        workspace_dirs,
+        current_dirs,
+        exe_parent,
+        !cfg!(debug_assertions),
+    )
 }
 
 fn is_executable_file(path: &Path) -> bool {
