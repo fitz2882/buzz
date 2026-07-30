@@ -1,0 +1,43 @@
+{
+  "run_id": "oracle_20260730T030000Z_fallback",
+  "performed_at_utc": "2026-07-30T03:08:03Z",
+  "candidate": "Institutional escrow and replay receipts for agent-assisted academic research",
+  "evidence_links": [
+    "evt_20260729_openai_arc_agi3_harness",
+    "evt_20260729_openai_academic_researchers",
+    "evt_20260729_openai_agentic_inference_optimization",
+    "fcst_20260728_genesis_operational_result"
+  ],
+  "closest_analogs": [
+    {
+      "name": "MLflow GenAI tracing and evaluation",
+      "url": "https://www.mlflow.org/docs/latest/genai/overview/",
+      "overlap": "Captures execution traces, versions, evaluation datasets, and production feedback."
+    },
+    {
+      "name": "LangSmith tracing",
+      "url": "https://docs.langchain.com/langsmith/trace-with-langchain",
+      "overlap": "Captures multi-step agent execution and metadata across providers and frameworks."
+    },
+    {
+      "name": "Code Ocean computational capsules",
+      "url": "https://get.codeocean.com/press/Code-Ocean-Fact-Sheet.pdf",
+      "overlap": "Packages executable research environments for reproducibility."
+    },
+    {
+      "name": "Traxia",
+      "url": "https://arxiv.org/abs/2606.08256",
+      "overlap": "Proposes agent-native scientific publishing with reasoning traces, signed identities, and immutable contribution logs."
+    },
+    {
+      "name": "OpenScience.ai",
+      "url": "https://openscience.ai/",
+      "overlap": "Exposes agent research runs, content hashes, lineage, evidence grades, and publication tracking."
+    }
+  ],
+  "structural_difference_tested": "A neutral institution-level escrow that preserves provider-specific hidden-state and compaction receipts and guarantees later replay despite model or API changes.",
+  "novelty_confidence": 0.25,
+  "decision": "reject",
+  "reason": "The bounded search found close commercial and research analogs across tracing, executable research capsules, agent-native publishing, and provenance. The proposed difference depends on provider cooperation for hidden reasoning and does not establish a reachable buyer or uncrowded wedge.",
+  "falsification_and_crowding": "Already falsified at the broad concept level by multiple close analogs; a narrower claim would require evidence that research-integrity offices will pay specifically for provider-independent retention and replay guarantees."
+}

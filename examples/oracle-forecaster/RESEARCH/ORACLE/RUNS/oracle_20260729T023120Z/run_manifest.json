@@ -1,0 +1,30 @@
+{
+  "run_id": "oracle_20260729T023120Z",
+  "created_at_utc": "2026-07-29T02:31:20Z",
+  "preparation_cutoff_utc": "2026-07-29T02:31:20Z",
+  "publication_deadline_utc": "2026-07-29T03:00:00Z",
+  "previous_successful_cutoff_utc": "2026-07-28T06:28:47Z",
+  "canonical_writer": "Oracle Lead",
+  "lock_owner_run_id": "oracle_20260729T023120Z",
+  "team_mode": false,
+  "status": "published",
+  "publication_cutoff_utc": "2026-07-29T03:00:00Z",
+  "published_at_utc": "2026-07-29T03:03:43Z",
+  "publication_event_id": "d0822eaa2a646fa7d0453ea380c1a9a4f2e16cd8bb6c704e1edf51214a83862d",
+  "publication_deadline_delta_seconds": 223,
+  "relay_verification": {
+    "verified": true,
+    "content_length_characters": 15425,
+    "section_count": 13,
+    "title_present": true,
+    "persistence_receipt_present": true
+  },
+  "origin_channel_id": "01e4e86f-f76c-419b-9def-10f93f3bf4bd",
+  "origin_event_id": "d493cb8234c81be3af6dbfe06edaaa4f5c6a0c1385a77173f7fe7ea263957805",
+  "worker_failure": {
+    "stage": "independent_verification",
+    "worker": "Evidence Skeptic",
+    "reason": "CLI authentication failed",
+    "buzz_event_id": "0958d927f0b9b95a459f46f8e852457c6345bb7b85af920567268338db6f0641"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "run_id": "oracle_20260729T023120Z",
+  "stage": "verification",
+  "completed_at_utc": "2026-07-29T02:37:59Z",
+  "verifier": "Oracle Lead",
+  "independent_verification_performed": false,
+  "team_mode": false,
+  "worker_attempt": {
+    "worker": "Evidence Skeptic",
+    "assignment_event_id": "d1dfbd9336f765049dcf76a17f63e05a57b85d11d165182ac068cb9ce5392b40",
+    "failure_event_id": "0958d927f0b9b95a459f46f8e852457c6345bb7b85af920567268338db6f0641",
+    "failure": "CLI authentication failed"
+  },
+  "candidate_count": 1,
+  "accepted_count": 1,
+  "verified_breakthrough_count": 0,
+  "comparable_series_count": 0,
+  "canonical_files_modified_by_worker": [],
+  "limitations": [
+    "No second model independently reviewed the candidate.",
+    "The accepted event is a verified corporate announcement, not an independently measured deployment outcome."
+  ]
+}

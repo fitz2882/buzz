@@ -1,0 +1,22 @@
+{
+  "run_id": "oracle_20260730T030000Z_fallback",
+  "stage": "collection",
+  "completed_at_utc": "2026-07-30T03:08:03Z",
+  "collector": "Oracle Lead",
+  "signal_scout_completed": false,
+  "team_mode": false,
+  "fallback_reason": "No current PREPARE run existed at the PUBLISH trigger.",
+  "evidence_window": {
+    "after_utc": "2026-07-29T03:00:00Z",
+    "through_utc": "2026-07-30T03:00:00Z"
+  },
+  "candidate_count": 4,
+  "within_window_candidate_count": 3,
+  "older_evidence_discovered_count": 1,
+  "canonical_files_modified_by_worker": [],
+  "limitations": [
+    "Collection and synthesis were performed by the same model.",
+    "The sweep completed after the scheduled deadline but admitted no post-cutoff evidence.",
+    "Search indexing and date metadata are not exhaustive."
+  ]
+}

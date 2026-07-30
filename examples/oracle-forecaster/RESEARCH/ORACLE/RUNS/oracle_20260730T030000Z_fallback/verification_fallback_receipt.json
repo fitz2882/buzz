@@ -1,0 +1,21 @@
+{
+  "run_id": "oracle_20260730T030000Z_fallback",
+  "stage": "verification",
+  "completed_at_utc": "2026-07-30T03:08:03Z",
+  "verifier": "Oracle Lead",
+  "evidence_skeptic_completed": false,
+  "independent_verification_performed": false,
+  "team_mode": false,
+  "fallback_reason": "No current PREPARE run existed, so no sequential Scout-to-Skeptic handoff occurred before PUBLISH.",
+  "candidate_count": 4,
+  "accepted_count": 4,
+  "within_window_accepted_count": 3,
+  "older_accepted_count": 1,
+  "verified_breakthrough_count": 0,
+  "comparable_series_count": 2,
+  "limitations": [
+    "No second model independently reviewed the evidence.",
+    "The OpenAI ARC-AGI-3 and inference-efficiency results remain provider-run claims.",
+    "The Microsoft metric is a registration count, not an independently audited usage or outcome measure."
+  ]
+}

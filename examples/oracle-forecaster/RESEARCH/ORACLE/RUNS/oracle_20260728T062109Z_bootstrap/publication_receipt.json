@@ -1,0 +1,11 @@
+{
+  "run_id": "oracle_20260728T062109Z_bootstrap",
+  "channel_id": "cde92259-ba9e-45e8-b095-6ea8b75a9d10",
+  "reply_to_event_id": "c15620c1e1e7990647fe9fe84bc6fd0872e69736595400bbd8aa5f23d1bfdb4c",
+  "publication_event_id": "a6c6570b9b446625c5bebce4f7a9c32ecb656a46db0d8204fea5024c4878c0f1",
+  "edit_event_id": "7b2a3467f941ab083d1cb8101b957044a5f965a4c3da3a9c285bc663f69a0b52",
+  "completion_receipt_event_id": "a5a55993cd9a79e32e3659c473a12b6b61e992bb62acc30ee4ac087c98a0a4e5",
+  "relay_accepted": true,
+  "publication_cutoff_utc": "2026-07-28T06:28:47Z",
+  "notes": "The published report was edited in place to replace its event-ID placeholder. A separate visible completion receipt records the immutable report root and edit event IDs."
+}

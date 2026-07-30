@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "active_run_id": "oracle_20260730T030000Z_fallback",
+  "status": "published",
+  "team_mode": false,
+  "previous_successful_cutoff_utc": "2026-07-29T03:00:00Z",
+  "preparation_cutoff_utc": "2026-07-30T03:00:00Z",
+  "publication_cutoff_utc": "2026-07-30T03:00:00Z",
+  "publication_deadline_utc": "2026-07-30T03:00:00Z",
+  "canonical_writer": "Oracle Lead",
+  "lock_owner_run_id": null,
+  "models": {
+    "lead": "gpt-5.6-sol",
+    "scout": null,
+    "skeptic": null,
+    "statistics": "scripts/oracle_stats.py"
+  },
+  "last_published_event_id": "4f3a7bacd2c97b296f6d3c9e3d4015ae8d5e024922843cdd555ca8c0cfc734dd",
+  "last_error": null
+}

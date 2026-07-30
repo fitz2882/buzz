@@ -1,0 +1,35 @@
+{
+  "run_id": "oracle_20260729T023120Z",
+  "prepared_at_utc": "2026-07-29T02:41:45Z",
+  "status": "ready_to_publish",
+  "preparation_cutoff_utc": "2026-07-29T02:31:20Z",
+  "publication_deadline_utc": "2026-07-29T03:00:00Z",
+  "canonical_writer_lock_held": true,
+  "team_mode": false,
+  "stage_receipts": {
+    "scout_assignment_event_id": "5e013f22d3e289c3205bb7c3159a23fcf81ad31eb44305dd5a51db8edf14c802",
+    "scout_completion_event_id": "9b232a0eea73c25a7f6d35a1f8dd05d7b3f5f7550f475be1c47607fb979d2a20",
+    "skeptic_assignment_event_id": "d1dfbd9336f765049dcf76a17f63e05a57b85d11d165182ac068cb9ce5392b40",
+    "skeptic_failure_event_id": "0958d927f0b9b95a459f46f8e852457c6345bb7b85af920567268338db6f0641",
+    "fallback_status_event_id": "1215edbeaa6a7d6952e97fd60d39fbb166e872f64adbc35b7f5ae8eb70a84e7c"
+  },
+  "deterministic_checks": {
+    "compute_exit_code": 0,
+    "validate_exit_code": 0,
+    "validation_summary": "valid: 6 events, 0 observations, 4 forecasts, 0 resolutions",
+    "test_command": "python3 -m unittest discover -s tests",
+    "tests_run": 5,
+    "tests_passed": 5
+  },
+  "hashes": {
+    "events_sha256": "9810854b94c64564a8213de5257e7e255652bba2168f5ed0c5103d566da37408",
+    "forecasts_sha256": "b04503432bc3035a7e21870f95827f3124d8a6fa6369ec2febfb9d6c8b2a7244",
+    "resolutions_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "series_sha256": "36c64aef3acf50c052fd56a0217f276279fed389843deb8cae075128cd814a53",
+    "metrics_sha256": "8195add8324889a0571313ce70f91588fc7ed8de5b865b1949d87db21ad26507",
+    "frozen_verified_set_sha256": "737604cfdc2c2a39aa6818fafe5dd65b6f9bdebedf95ff6e5cac51a2f73ce501",
+    "report_draft_sha256": "fc77df0a70fa1764fb63e60ac2331c711d93c156252abaa384efb4ff4618a0e9"
+  },
+  "publication_event_id": null,
+  "notes": "PREPARE completed. PUBLISH must perform the final bounded sweep, rerun deterministic checks only if canonical data changes, send one immutable complete report in David's Oracle DM, then record the accepted event ID and release the writer lock."
+}

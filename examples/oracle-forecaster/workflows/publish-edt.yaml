@@ -1,0 +1,10 @@
+name: Oracle Nightly Publication
+description: Wake Oracle Lead in David's DM for final sweep and publication.
+trigger:
+  on: schedule
+  cron: "0 3 * * *"
+steps:
+  - id: publish_oracle
+    action: send_message
+    text: "@Oracle Lead PUBLISH the nightly Oracle report now. Perform the final bounded source sweep, use only completed verified evidence, publish the complete report in this DM, and record the successful cutoff and persistence receipt."
+

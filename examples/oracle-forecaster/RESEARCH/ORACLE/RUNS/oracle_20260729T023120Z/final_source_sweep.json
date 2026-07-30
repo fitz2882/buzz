@@ -1,0 +1,27 @@
+{
+  "run_id": "oracle_20260729T023120Z",
+  "performed_at_utc": "2026-07-29T03:02:37Z",
+  "window_start_exclusive_utc": "2026-07-29T02:31:20Z",
+  "window_end_inclusive_utc": "2026-07-29T03:00:00Z",
+  "scope": [
+    "Official OpenAI publication surfaces",
+    "Official Anthropic publication surfaces",
+    "Official Google DeepMind and Gemini publication surfaces",
+    "Official Microsoft and NVIDIA publication surfaces",
+    "Official U.S. Department of Energy publication surfaces"
+  ],
+  "accepted_evidence_count": 0,
+  "canonical_data_changed": false,
+  "result": "No material item was found with a publication time verifiably inside the post-PREPARE interval.",
+  "excluded_result_classes": [
+    "Pages exposing only a calendar date without a publication time",
+    "Events scheduled for July 29 rather than evidence published in the bounded interval",
+    "Search results with undated or crawl-time-only freshness",
+    "Non-material training, certification, and event listings"
+  ],
+  "limitations": [
+    "Search indexing is not exhaustive.",
+    "Some official pages expose only a date, so in-window availability could not be established.",
+    "The sweep was performed shortly after the publication deadline and admitted only evidence whose publication time could be verified no later than the deadline."
+  ]
+}

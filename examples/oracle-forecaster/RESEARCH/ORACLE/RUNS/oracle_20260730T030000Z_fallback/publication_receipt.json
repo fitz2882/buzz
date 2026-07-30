@@ -1,0 +1,42 @@
+{
+  "run_id": "oracle_20260730T030000Z_fallback",
+  "publication_cutoff_utc": "2026-07-30T03:00:00Z",
+  "publication_cutoff_toronto": "2026-07-29T23:00:00-04:00",
+  "publication_deadline_utc": "2026-07-30T03:00:00Z",
+  "published_at_utc": "2026-07-30T03:13:24Z",
+  "published_at_toronto": "2026-07-29T23:13:24-04:00",
+  "publication_deadline_delta_seconds": 804,
+  "buzz_event_id": "4f3a7bacd2c97b296f6d3c9e3d4015ae8d5e024922843cdd555ca8c0cfc734dd",
+  "relay_accepted": true,
+  "relay_copy_verified": true,
+  "relay_content_length_characters": 20595,
+  "relay_section_count": 13,
+  "title_present": true,
+  "persistence_receipt_present": true,
+  "immutable_report_body": true,
+  "team_mode": false,
+  "worker_receipt": {
+    "signal_scout_completed": false,
+    "evidence_skeptic_completed": false,
+    "oracle_lead_sequential_fallback": true,
+    "fallback_reason": "No current PREPARE run existed when PUBLISH arrived."
+  },
+  "deterministic_validation": {
+    "exit_code": 0,
+    "summary": "valid: 10 events, 2 observations, 5 forecasts, 0 resolutions",
+    "tests_run": 5,
+    "tests_passed": 5,
+    "canonical_data_changed": true
+  },
+  "hashes": {
+    "events_sha256": "8ac874f5bfd29fcc6b30e2fdcb78b29ab1c96d265534eb77c9d261bc4107123d",
+    "forecasts_sha256": "0d142d2d700ddad408b0f6823781186e8be236daf39f60f942d2f08a715f0ad7",
+    "resolutions_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "series_sha256": "ff9dbaeb5889acc4dcbfaa20ad4cf2c05e9ec35bebb08ee87433c09422a1d2fe",
+    "metrics_sha256": "2f1ca693a859267df7f5ec76865a5a6e7066d4e2a923c7a3a15fc5e15020ac34",
+    "final_source_sweep_sha256": "a60627336c9cf8a5d21ebcde30c0620ddabab28355402abc3e7f71b9c0601dac",
+    "report_final_sha256": "7798ec8ae9db80a2d5db40eeb983fb46b730eaed53b3ea75dd1e76d68431de7f",
+    "relay_content_sha256": "7798ec8ae9db80a2d5db40eeb983fb46b730eaed53b3ea75dd1e76d68431de7f"
+  },
+  "notes": "Relay acceptance occurred 804 seconds after the scheduled deadline. No post-cutoff evidence was admitted. The relay body exactly matches report_final.md and will not be edited."
+}

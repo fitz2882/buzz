@@ -1,0 +1,36 @@
+{
+  "run_id": "oracle_20260730T030000Z_fallback",
+  "prepared_at_utc": "2026-07-30T03:12:39Z",
+  "status": "ready_to_publish",
+  "preparation_mode": "PUBLISH-triggered single-agent fallback",
+  "preparation_cutoff_utc": "2026-07-30T03:00:00Z",
+  "publication_deadline_utc": "2026-07-30T03:00:00Z",
+  "canonical_writer_lock_held": true,
+  "team_mode": false,
+  "stage_receipts": {
+    "signal_scout_completed": false,
+    "evidence_skeptic_completed": false,
+    "oracle_lead_collection_fallback": "collection_fallback_receipt.json",
+    "oracle_lead_verification_fallback": "verification_fallback_receipt.json"
+  },
+  "deterministic_checks": {
+    "compute_exit_code": 0,
+    "validate_exit_code": 0,
+    "validation_summary": "valid: 10 events, 2 observations, 5 forecasts, 0 resolutions",
+    "test_command": "python3 -m unittest discover -s tests",
+    "tests_run": 5,
+    "tests_passed": 5
+  },
+  "hashes": {
+    "events_sha256": "8ac874f5bfd29fcc6b30e2fdcb78b29ab1c96d265534eb77c9d261bc4107123d",
+    "forecasts_sha256": "0d142d2d700ddad408b0f6823781186e8be236daf39f60f942d2f08a715f0ad7",
+    "resolutions_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "series_sha256": "ff9dbaeb5889acc4dcbfaa20ad4cf2c05e9ec35bebb08ee87433c09422a1d2fe",
+    "metrics_sha256": "2f1ca693a859267df7f5ec76865a5a6e7066d4e2a923c7a3a15fc5e15020ac34",
+    "frozen_verified_set_sha256": "c559a7fdaf5cafa9c8227070b5524dc3708f187cc0c1b4efebd9e357235c3e62",
+    "final_source_sweep_sha256": "a60627336c9cf8a5d21ebcde30c0620ddabab28355402abc3e7f71b9c0601dac",
+    "report_final_sha256": "7798ec8ae9db80a2d5db40eeb983fb46b730eaed53b3ea75dd1e76d68431de7f"
+  },
+  "publication_event_id": null,
+  "notes": "The report is complete and immutable. Relay acceptance must occur before canonical state advances to published and the writer lock is released."
+}

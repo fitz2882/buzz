@@ -1,0 +1,20 @@
+{
+  "run_id": "oracle_20260728T062109Z_bootstrap",
+  "accessed_at_utc": "2026-07-28T06:23:24Z",
+  "final_sweep_at_utc": "2026-07-28T06:28:47Z",
+  "final_sweep_result": "No source with a verifiable publication time after the 2026-07-28T06:21:09Z preparation cutoff and before the publication deadline met the evidence threshold; canonical evidence was unchanged.",
+  "access_method": "web search and direct page open",
+  "successful_primary_sources": [
+    "https://huggingface.co/blog/security-incident-july-2026",
+    "https://openai.com/index/hugging-face-model-evaluation-security-incident/",
+    "https://www.energy.gov/undersecretaryforscience/articles/us-department-energy-announces-more-800-million-partner",
+    "https://openai.com/index/introducing-openai-presence/",
+    "https://openai.com/index/how-ai-is-expanding-what-people-do-at-work/",
+    "https://cdn.openai.com/pdf/work-at-the-frontier-report.pdf"
+  ],
+  "failed_or_limited_sources": [
+    "No independent forensic report for the OpenAI-Hugging Face incident was found in the bounded sweep.",
+    "No external audit of OpenAI Presence operational metrics was found in the bounded sweep.",
+    "No independent replication of the Work at the Frontier classification result was found in the bounded sweep."
+  ]
+}

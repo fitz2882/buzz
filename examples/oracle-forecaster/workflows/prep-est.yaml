@@ -1,0 +1,10 @@
+name: Oracle Nightly Preparation
+description: Prepare and verify the nightly Oracle evidence before publication.
+trigger:
+  on: schedule
+  cron: "30 3 * * *"
+steps:
+  - id: prepare_oracle
+    action: send_message
+    text: "@Oracle Lead PREPARE the nightly Oracle report. Create or resume the run, coordinate the configured Scout and Skeptic, update verified ledgers, execute deterministic analysis, and have the draft ready for the 11:00 p.m. ET publication trigger."
+

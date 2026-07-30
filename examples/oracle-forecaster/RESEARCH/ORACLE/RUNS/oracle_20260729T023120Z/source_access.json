@@ -1,0 +1,21 @@
+{
+  "run_id": "oracle_20260729T023120Z",
+  "accessed_at_utc": "2026-07-29T02:37:59Z",
+  "preparation_cutoff_utc": "2026-07-29T02:31:20Z",
+  "access_method": "Signal Scout bounded sweep plus Oracle Lead direct primary-source and same-announcement distribution verification",
+  "successful_sources": [
+    "https://www.sonicwall.com/it-it/news/sonicwall-joins-anthropic-s-project-glasswing",
+    "https://www.prnewswire.com/news-releases/sonicwall-joins-anthropics-project-glasswing-302836009.html",
+    "https://www.anthropic.com/project/glasswing",
+    "https://www.anthropic.com/news/claude-fable-5-mythos-5",
+    "https://docs.github.com/en/code-security/responsible-use/security-and-quality-ai-features",
+    "https://docs.github.com/en/code-security/concepts/code-scanning/autofix-for-code-scanning"
+  ],
+  "limitations": [
+    "SonicWall disclosed no quantified outcome.",
+    "The SonicWall and PR Newswire pages are one evidence family.",
+    "No independent reproduction of SonicWall's testing was found.",
+    "No matched 2023 benchmark was verified for the three-year capability comparison.",
+    "The bounded analog check confirmed established AI vulnerability-remediation products, so the generic security-workflow lead was treated as crowded and not qualified as a new opportunity."
+  ]
+}

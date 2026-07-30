@@ -1,0 +1,36 @@
+{
+  "run_id": "oracle_20260729T023120Z",
+  "publication_cutoff_utc": "2026-07-29T03:00:00Z",
+  "publication_deadline_utc": "2026-07-29T03:00:00Z",
+  "published_at_utc": "2026-07-29T03:03:43Z",
+  "publication_deadline_delta_seconds": 223,
+  "buzz_event_id": "d0822eaa2a646fa7d0453ea380c1a9a4f2e16cd8bb6c704e1edf51214a83862d",
+  "relay_accepted": true,
+  "relay_copy_verified": true,
+  "relay_content_length_characters": 15425,
+  "relay_section_count": 13,
+  "immutable_report_body": true,
+  "team_mode": false,
+  "worker_receipt": {
+    "signal_scout_completed": true,
+    "evidence_skeptic_completed": false,
+    "evidence_skeptic_failure": "CLI authentication failed",
+    "oracle_lead_fallback_verification": true
+  },
+  "deterministic_validation": {
+    "exit_code": 0,
+    "summary": "valid: 6 events, 0 observations, 4 forecasts, 0 resolutions",
+    "canonical_data_changed_after_prepare": false,
+    "recompute_required_after_prepare": false
+  },
+  "hashes": {
+    "events_sha256": "9810854b94c64564a8213de5257e7e255652bba2168f5ed0c5103d566da37408",
+    "forecasts_sha256": "b04503432bc3035a7e21870f95827f3124d8a6fa6369ec2febfb9d6c8b2a7244",
+    "resolutions_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "series_sha256": "36c64aef3acf50c052fd56a0217f276279fed389843deb8cae075128cd814a53",
+    "metrics_sha256": "8195add8324889a0571313ce70f91588fc7ed8de5b865b1949d87db21ad26507",
+    "final_source_sweep_sha256": "f0f6a64d77f4fc1fbe6d17ab70962f46b1fc6f90f4e9987b6ade5f594ba5438d",
+    "report_final_sha256": "7cb650fce7668513c01fa249ef4c97c5c76ccfbe48b9d93e34c27faeb7fa13bf"
+  },
+  "notes": "The evidence cutoff remained 03:00:00 UTC. Relay acceptance occurred 223 seconds after the scheduled publication deadline; no post-deadline evidence was admitted. The published report body was verified and was not edited."
+}

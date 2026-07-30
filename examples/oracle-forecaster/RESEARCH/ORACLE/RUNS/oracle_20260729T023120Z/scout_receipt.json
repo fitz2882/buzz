@@ -1,0 +1,27 @@
+{
+  "run_id": "oracle_20260729T023120Z",
+  "worker": "Signal Scout",
+  "completed_at_utc": "2026-07-29T02:32:52Z",
+  "evidence_window": {
+    "after_utc": "2026-07-28T06:28:47Z",
+    "preparation_cutoff_utc": "2026-07-29T02:31:20Z"
+  },
+  "search_scope": "Declared evidence window only; primary-source routing followed the Oracle Source Registry. Official OpenAI, Anthropic, Google, NVIDIA, Microsoft, IBM, and SonicWall publication surfaces were checked. Discovery-only and secondary items were not recorded as candidate evidence.",
+  "candidate_count": 1,
+  "candidate_ids": ["cand_20260729_001"],
+  "within_window_candidate_count": 1,
+  "older_evidence_discovered_count": 0,
+  "deduplication": "Deduplicated by underlying event and evidence family. The candidate is SonicWall's participation/deployment disclosure, not a duplicate of Anthropic's pre-window Project Glasswing launch or expansion.",
+  "data_health": {
+    "primary_source_available": true,
+    "independent_reproduction_available": false,
+    "comparable_series_supportable": false,
+    "three_year_baseline_supportable": false
+  },
+  "limitations": [
+    "Only one non-duplicative candidate met the evidence threshold in the locked preparation window.",
+    "SonicWall's first-party page provides only a publication date; the precise time used to establish pre-cutoff availability comes from its same-announcement PR Newswire distribution and is noted in the candidate limitations.",
+    "The candidate remains a company claim pending independent verification."
+  ],
+  "canonical_files_modified": []
+}

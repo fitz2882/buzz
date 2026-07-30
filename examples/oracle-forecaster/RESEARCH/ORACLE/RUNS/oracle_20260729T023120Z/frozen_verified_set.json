@@ -1,0 +1,17 @@
+{
+  "run_id": "oracle_20260729T023120Z",
+  "frozen_at_utc": "2026-07-29T02:38:54Z",
+  "preparation_cutoff_utc": "2026-07-29T02:31:20Z",
+  "window_start_utc": "2026-07-28T06:28:47Z",
+  "team_mode": false,
+  "scout_collection_performed": true,
+  "independent_verification_performed": false,
+  "candidate_sha256": "9f40785d628e3ba9dba719a69a2a63314054e6de829095d9583f8d5cc538a717",
+  "verification_sha256": "1b8c5921dd8a1dfa2563877f03c8e03ff8c4eb3ba48f33de19b07f36c2757707",
+  "accepted_candidate_ids": [
+    "cand_20260729_001"
+  ],
+  "verified_breakthrough_candidate_ids": [],
+  "comparable_series_candidate_ids": [],
+  "notes": "Signal Scout completed collection. Evidence Skeptic authentication failed, so Oracle Lead performed the documented sequential fallback. The accepted candidate is a verified dated corporate testing announcement, not an independently validated outcome or breakthrough."
+}

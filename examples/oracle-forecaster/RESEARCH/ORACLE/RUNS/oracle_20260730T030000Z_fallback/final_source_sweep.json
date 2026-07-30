@@ -1,0 +1,25 @@
+{
+  "run_id": "oracle_20260730T030000Z_fallback",
+  "performed_at_utc": "2026-07-30T03:08:03Z",
+  "window_start_exclusive_utc": "2026-07-29T03:00:00Z",
+  "window_end_inclusive_utc": "2026-07-30T03:00:00Z",
+  "scope": [
+    "Official OpenAI news and RSS",
+    "Official Anthropic newsroom",
+    "Official Google DeepMind news",
+    "Official Microsoft investor transcript",
+    "Official NVIDIA blog",
+    "Official U.S. Department of Energy surfaces",
+    "ARC Prize benchmark-owner documentation"
+  ],
+  "accepted_within_window_count": 3,
+  "accepted_older_discovered_count": 1,
+  "canonical_data_changed": true,
+  "post_cutoff_evidence_admitted": false,
+  "result": "Three in-window evidence families and one older item discovered tonight were accepted. No verified capability breakthrough or independent reproduction was found.",
+  "limitations": [
+    "The PREPARE stage was absent, so this file records the complete bounded fallback sweep rather than only a post-PREPARE increment.",
+    "The sweep completed after the scheduled publication deadline.",
+    "Date-only or crawl-time-only items without a cutoff-safe availability anchor were excluded."
+  ]
+}

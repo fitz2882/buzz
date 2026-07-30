@@ -1,0 +1,26 @@
+{
+  "run_id": "oracle_20260730T030000Z_fallback",
+  "accessed_at_utc": "2026-07-30T03:08:03Z",
+  "locked_cutoff_utc": "2026-07-30T03:00:00Z",
+  "access_method": "Oracle Lead sequential fallback using official web surfaces, official RSS metadata, benchmark-owner documentation, and official earnings transcript",
+  "successful_sources": [
+    "https://openai.com/news/",
+    "https://openai.com/news/rss.xml",
+    "https://openai.com/index/how-two-settings-tripled-our-arc-agi-3-scores",
+    "https://openai.com/index/chatgpt-for-academic-researchers",
+    "https://openai.com/index/gpt-5-6-frontier-intelligence-efficiency",
+    "https://docs.arcprize.org/methodology",
+    "https://arcprize.org/blog/arc-agi-3-gpt-5-5-opus-4-7-analysis",
+    "https://www.microsoft.com/en-us/investor/events/fy-2026/earnings-fy-2026-q4",
+    "https://www.anthropic.com/news",
+    "https://deepmind.google/blog/",
+    "https://blogs.nvidia.com/",
+    "https://www.energy.gov/"
+  ],
+  "limitations": [
+    "OpenAI's official RSS was required to establish exact publication times.",
+    "The Microsoft transcript contains company-reported metrics without independent audit.",
+    "No material exact-time item was accepted from Anthropic, Google DeepMind, NVIDIA, or DOE in the bounded window.",
+    "The sweep was performed after the deadline and excluded every item not verifiably published by 2026-07-30T03:00:00Z."
+  ]
+}

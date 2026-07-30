@@ -1,0 +1,35 @@
+{
+  "run_id": "oracle_20260730T030000Z_fallback",
+  "created_at_utc": "2026-07-30T03:02:27Z",
+  "preparation_cutoff_utc": "2026-07-30T03:00:00Z",
+  "publication_deadline_utc": "2026-07-30T03:00:00Z",
+  "previous_successful_cutoff_utc": "2026-07-29T03:00:00Z",
+  "canonical_writer": "Oracle Lead",
+  "lock_owner_run_id": null,
+  "team_mode": false,
+  "status": "published",
+  "origin_channel_id": "cde92259-ba9e-45e8-b095-6ea8b75a9d10",
+  "origin_event_id": "0f6e4928488fe9cbe09be5dc1c94b6ee16ae93283249474e9e1d1ea4789d22ff",
+  "fallback_reason": "No current PREPARE run or prepared draft existed when the PUBLISH trigger arrived.",
+  "worker_receipt": {
+    "signal_scout_completed": false,
+    "evidence_skeptic_completed": false,
+    "oracle_lead_sequential_fallback": true
+  },
+  "accepted_within_window_count": 3,
+  "accepted_older_count": 1,
+  "verified_breakthrough_count": 0,
+  "comparable_series_count": 2,
+  "publication_cutoff_utc": "2026-07-30T03:00:00Z",
+  "published_at_utc": "2026-07-30T03:13:24Z",
+  "publication_event_id": "4f3a7bacd2c97b296f6d3c9e3d4015ae8d5e024922843cdd555ca8c0cfc734dd",
+  "publication_deadline_delta_seconds": 804,
+  "relay_verification": {
+    "verified": true,
+    "content_length_characters": 20595,
+    "section_count": 13,
+    "title_present": true,
+    "persistence_receipt_present": true,
+    "content_sha256": "7798ec8ae9db80a2d5db40eeb983fb46b730eaed53b3ea75dd1e76d68431de7f"
+  }
+}

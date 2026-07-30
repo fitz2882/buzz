@@ -1,0 +1,24 @@
+{
+  "run_id": "oracle_20260730T030000Z_fallback",
+  "frozen_at_utc": "2026-07-30T03:08:03Z",
+  "preparation_cutoff_utc": "2026-07-30T03:00:00Z",
+  "window_start_utc": "2026-07-29T03:00:00Z",
+  "team_mode": false,
+  "scout_collection_performed": false,
+  "independent_verification_performed": false,
+  "oracle_lead_sequential_fallback": true,
+  "candidate_sha256": "fe1feb50c1b60028b251f36bd633415599bc9f5e9a438aa2283ebefd9d461aef",
+  "verification_sha256": "13e85a37f264bf7df7da2f5a795ef427aced14d7f13f9d8962512152bf549c35",
+  "accepted_candidate_ids": [
+    "cand_20260730_001",
+    "cand_20260730_002",
+    "cand_20260730_003",
+    "cand_20260730_004"
+  ],
+  "verified_breakthrough_candidate_ids": [],
+  "comparable_series_candidate_ids": [
+    "arcagi3_public_gpt56sol_official_harness",
+    "arcagi3_public_gpt56sol_retained_compaction"
+  ],
+  "notes": "No current PREPARE run existed. Oracle Lead performed collection, verification, and synthesis sequentially. Three accepted candidates are inside the window and one is older evidence discovered tonight. None is an independently reproduced capability breakthrough."
+}

@@ -1,0 +1,19 @@
+{
+  "run_id": "oracle_20260728T062109Z_bootstrap",
+  "recovered_at_utc": "2026-07-28T06:33:10Z",
+  "channel_id": "cde92259-ba9e-45e8-b095-6ea8b75a9d10",
+  "reply_to_event_id": "0666fe56fe35c8d546de380cd026c3145c0a81f62df1997b059183d83d9b184e",
+  "overwritten_report_event_id": "a6c6570b9b446625c5bebce4f7a9c32ecb656a46db0d8204fea5024c4878c0f1",
+  "destructive_edit_event_id": "7b2a3467f941ab083d1cb8101b957044a5f965a4c3da3a9c285bc663f69a0b52",
+  "authoritative_report_event_id": "ffd15806c159c8b309138ff6742dc3f6dd3d53a2c7420252978172fe3f18aea3",
+  "completion_callback_event_id": "a2eba8d2761d99d998d652d610771aecec15db6741bf4529bf5ad2e5c4532f07",
+  "relay_accepted": true,
+  "relay_verification": {
+    "content_characters": 14494,
+    "title_present": true,
+    "all_twelve_sections_present": true,
+    "persistence_receipt_present": true
+  },
+  "publication_cutoff_utc": "2026-07-28T06:28:47Z",
+  "notes": "The authoritative recovery report was sent as a new message and will not be edited. The evidence cutoff and forecast contents are unchanged."
+}

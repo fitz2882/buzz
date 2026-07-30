@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "team_name": "Oracle Forecasting Team",
+  "operations_channel": "oracle-ops",
+  "agents": [
+    {
+      "name": "Oracle Lead",
+      "model": "gpt-5.6-sol",
+      "reasoning_effort": "high",
+      "prompt_file": "agents/oracle-lead.md",
+      "response_policy": "owner_only",
+      "max_parallel": 1,
+      "role": "single canonical writer and publisher"
+    },
+    {
+      "name": "Signal Scout",
+      "model": "gpt-5.6-terra",
+      "reasoning_effort": "medium",
+      "prompt_file": "agents/signal-scout.md",
+      "response_policy": "allowlist",
+      "allowlist": ["Oracle Lead"],
+      "max_parallel": 1,
+      "role": "candidate discovery and normalized extraction"
+    },
+    {
+      "name": "Evidence Skeptic",
+      "model": "sonnet",
+      "reasoning_effort": "provider_default",
+      "prompt_file": "agents/evidence-skeptic.md",
+      "response_policy": "allowlist",
+      "allowlist": ["Oracle Lead"],
+      "max_parallel": 1,
+      "role": "independent verification and red-team review"
+    }
+  ]
+}

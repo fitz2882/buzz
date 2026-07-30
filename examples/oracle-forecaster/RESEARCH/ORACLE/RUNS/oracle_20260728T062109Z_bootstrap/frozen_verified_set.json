@@ -1,0 +1,19 @@
+{
+  "run_id": "oracle_20260728T062109Z_bootstrap",
+  "frozen_at_utc": "2026-07-28T06:24:31Z",
+  "preparation_cutoff_utc": "2026-07-28T06:21:09Z",
+  "bootstrap_window_start_utc": "2026-07-21T00:00:00Z",
+  "team_mode": false,
+  "independent_verification_performed": false,
+  "candidate_sha256": "d4ef726776a9ec8ef8ba157f7acb24c72b06cc4f785afc5fd278b5f56d26c6ee",
+  "verification_sha256": "8fdd5c6e3290647c3636939a682a857d0648a1a83fd1502493bf8c8b757ab881",
+  "accepted_candidate_ids": [
+    "cand_20260728_001",
+    "cand_20260728_002",
+    "cand_20260728_003",
+    "cand_20260728_004",
+    "cand_20260728_005"
+  ],
+  "verified_breakthrough_candidate_ids": [],
+  "notes": "Oracle Lead executed collection and verification sequentially because no PREPARE-stage worker receipts existed. Candidate 001 is retained as older evidence outside the bootstrap window."
+}

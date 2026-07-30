@@ -1,0 +1,10 @@
+name: Native Send DM Smoke Test
+description: One-shot manual workflow for verifying native send_dm delivery after deployment.
+trigger:
+  on: webhook
+steps:
+  - id: send_test_dm
+    action: send_dm
+    to: "REPLACE_WITH_64_CHARACTER_RECIPIENT_PUBKEY"
+    text: "Buzz native send_dm is working. This private conversation was created or reused and resurfaced by the workflow action."
+

@@ -1,0 +1,57 @@
+{
+  "computed_at_utc": "2026-07-30T03:10:00.678221Z",
+  "data_health": {
+    "events": 10,
+    "forecasts": 5,
+    "observations": 2,
+    "resolved_binary_forecasts": 0,
+    "series": 2,
+    "verified_events": 7
+  },
+  "forecast_metrics": {
+    "calibration": [],
+    "declared_base_rate_mean_brier": null,
+    "declared_base_rate_sample_count": 0,
+    "mean_brier": null,
+    "resolved_count": 0,
+    "uninformed_0_5_mean_brier": null
+  },
+  "schema_version": 1,
+  "series_metrics": {
+    "arcagi3_public_gpt56sol_official_harness": {
+      "ewma": {
+        "fast": 13.3,
+        "medium": 13.3,
+        "structural": 13.3
+      },
+      "fast_minus_medium": 0.0,
+      "latest_observed_at_utc": "2026-07-29T15:00:00Z",
+      "latest_value": 13.3,
+      "medium_minus_structural": 0.0,
+      "observation_count": 1,
+      "quality_weight": 0.65,
+      "robust_surprise_z": null,
+      "unit": "percent_RHAE"
+    },
+    "arcagi3_public_gpt56sol_retained_compaction": {
+      "ewma": {
+        "fast": 38.3,
+        "medium": 38.3,
+        "structural": 38.3
+      },
+      "fast_minus_medium": 0.0,
+      "latest_observed_at_utc": "2026-07-29T15:00:00Z",
+      "latest_value": 38.3,
+      "medium_minus_structural": 0.0,
+      "observation_count": 1,
+      "quality_weight": 0.65,
+      "robust_surprise_z": null,
+      "unit": "percent_RHAE"
+    }
+  },
+  "skill_claim": {
+    "eligible": false,
+    "minimum_resolved_binary_forecasts": 30,
+    "reason": "Only 0 resolved binary forecasts; 30 are required."
+  }
+}
