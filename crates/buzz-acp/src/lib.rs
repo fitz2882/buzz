@@ -257,6 +257,47 @@ async fn author_allowed(
     }
 }
 
+/// Return the author whose authority should be evaluated by the inbound gate.
+///
+/// Workflow messages are signed by the relay because the workflow engine does
+/// not possess the owner's private key. The relay places the workflow owner in
+/// the first `p` tag, followed by any mentioned recipients. We accept that
+/// attribution only when all three trust signals hold:
+///
+/// 1. the event is signed by the relay identity advertised in NIP-11 `self`;
+/// 2. the event carries the relay-reserved `buzz:workflow=true` tag; and
+/// 3. the first `p` tag contains a valid public key.
+///
+/// Without a verified relay identity this fails closed to the real event
+/// author, so a client cannot spoof an owner-authored workflow message.
+fn effective_inbound_author(event: &nostr::Event, relay_self: Option<&str>) -> String {
+    let actual = event.pubkey.to_hex();
+    if relay_self != Some(actual.as_str()) {
+        return actual;
+    }
+
+    let is_workflow = event.tags.iter().any(|tag| {
+        let values = tag.as_slice();
+        values.first().map(String::as_str) == Some("buzz:workflow")
+            && values.get(1).map(String::as_str) == Some("true")
+    });
+    if !is_workflow {
+        return actual;
+    }
+
+    event
+        .tags
+        .iter()
+        .find(|tag| {
+            let values = tag.as_slice();
+            values.first().map(String::as_str) == Some("p")
+        })
+        .and_then(|tag| tag.as_slice().get(1))
+        .and_then(|value| nostr::PublicKey::from_hex(value).ok())
+        .map(|pubkey| pubkey.to_hex())
+        .unwrap_or(actual)
+}
+
 /// Resolve whether `channel_id` is a DM, for the inbound author gate.
 ///
 /// Resolution order:
@@ -1355,6 +1396,30 @@ async fn tokio_main() -> Result<()> {
 
     tracing::info!("connected to relay at {}", config.relay_url);
 
+    // Workflow events are relay-signed and carry the workflow owner in their
+    // first `p` tag. Pin the relay identity from NIP-11 once at startup so the
+    // inbound author gate can honor that attribution without trusting tags on
+    // ordinary client-authored events.
+    let relay_self = match relay.rest_client().relay_self().await {
+        Ok(Some(pubkey)) => {
+            tracing::info!(relay_self = %pubkey, "verified relay signing identity from NIP-11");
+            Some(pubkey)
+        }
+        Ok(None) => {
+            tracing::warn!(
+                "relay NIP-11 document has no self identity; relay-authored workflow messages will fail the owner gate"
+            );
+            None
+        }
+        Err(error) => {
+            tracing::warn!(
+                %error,
+                "failed to verify relay NIP-11 identity; relay-authored workflow messages will fail the owner gate"
+            );
+            None
+        }
+    };
+
     relay
         .subscribe_membership_notifications()
         .await
@@ -2143,8 +2208,11 @@ async fn tokio_main() -> Result<()> {
                             // launched by the same human). Allowlist adds the
                             // explicit pubkey list on top, for external people;
                             // it never revokes same-owner team bots.
+                            let effective_author = effective_inbound_author(
+                                &buzz_event.event,
+                                relay_self.as_deref(),
+                            );
                             {
-                                let author = buzz_event.event.pubkey.to_hex();
                                 // DM hardening: resolve channel type (fail-closed
                                 // to DM) so allowlist/anyone modes cannot be
                                 // exercised by non-owner authors inside DMs.
@@ -2153,7 +2221,7 @@ async fn tokio_main() -> Result<()> {
                                 let allowed = author_allowed(
                                     &config.respond_to,
                                     &config.respond_to_allowlist,
-                                    &author,
+                                    &effective_author,
                                     is_dm,
                                     &owner_cache,
                                     &ctx.rest_client,
@@ -2163,6 +2231,7 @@ async fn tokio_main() -> Result<()> {
                                     tracing::debug!(
                                         channel_id = %buzz_event.channel_id,
                                         author = %buzz_event.event.pubkey.to_hex(),
+                                        effective_author = %effective_author,
                                         mode = %config.respond_to,
                                         is_dm,
                                         "inbound author gate — dropping event"
@@ -2181,7 +2250,7 @@ async fn tokio_main() -> Result<()> {
                             };
                             // Capture author pubkey before queue.push() moves
                             // buzz_event.event (needed for mode gate below).
-                            let author_hex = buzz_event.event.pubkey.to_hex();
+                            let author_hex = effective_author;
                             let event_id_hex = buzz_event.event.id.to_hex();
                             // Clone for the non-cancelling steer fork, which
                             // needs the event to render the steer body. The
@@ -4369,6 +4438,67 @@ mod owner_cache_tests {
 #[cfg(test)]
 mod author_gate_tests {
     use super::*;
+
+    fn workflow_event(
+        signer: &nostr::Keys,
+        attributed_author: &str,
+        extra_tags: Vec<nostr::Tag>,
+    ) -> nostr::Event {
+        let mut tags = vec![
+            nostr::Tag::parse(["p", attributed_author]).expect("owner p tag"),
+            nostr::Tag::parse(["buzz:workflow", "true"]).expect("workflow tag"),
+        ];
+        tags.extend(extra_tags);
+        nostr::EventBuilder::new(nostr::Kind::Custom(KIND_STREAM_MESSAGE as u16), "run")
+            .tags(tags)
+            .sign_with_keys(signer)
+            .expect("signed event")
+    }
+
+    #[test]
+    fn verified_relay_workflow_uses_first_p_tag_as_effective_author() {
+        let relay = nostr::Keys::generate();
+        let owner = nostr::Keys::generate().public_key().to_hex();
+        let recipient = nostr::Keys::generate().public_key().to_hex();
+        let event = workflow_event(
+            &relay,
+            &owner,
+            vec![nostr::Tag::parse(["p", &recipient]).expect("recipient p tag")],
+        );
+
+        assert_eq!(
+            effective_inbound_author(&event, Some(&relay.public_key().to_hex())),
+            owner
+        );
+    }
+
+    #[test]
+    fn client_cannot_spoof_workflow_owner_attribution() {
+        let relay = nostr::Keys::generate();
+        let client = nostr::Keys::generate();
+        let owner = nostr::Keys::generate().public_key().to_hex();
+        let event = workflow_event(&client, &owner, vec![]);
+
+        assert_eq!(
+            effective_inbound_author(&event, Some(&relay.public_key().to_hex())),
+            client.public_key().to_hex()
+        );
+    }
+
+    #[test]
+    fn relay_event_without_workflow_marker_keeps_actual_author() {
+        let relay = nostr::Keys::generate();
+        let owner = nostr::Keys::generate().public_key().to_hex();
+        let event = nostr::EventBuilder::new(nostr::Kind::Custom(9), "ordinary relay notice")
+            .tags([nostr::Tag::parse(["p", &owner]).expect("p tag")])
+            .sign_with_keys(&relay)
+            .expect("signed event");
+
+        assert_eq!(
+            effective_inbound_author(&event, Some(&relay.public_key().to_hex())),
+            relay.public_key().to_hex()
+        );
+    }
 
     /// A `RestClient` for tests. The author-gate decisions exercised here all
     /// resolve from the owner pubkey or sibling cache before any HTTP call, so

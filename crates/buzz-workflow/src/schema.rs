@@ -875,4 +875,19 @@ mod tests {
             TriggerDef::DiffPosted { filter: Some(_) }
         ));
     }
+
+    #[test]
+    fn oracle_example_workflows_parse() {
+        let workflows = [
+            include_str!("../../../examples/oracle-forecaster/workflows/prep-edt.yaml"),
+            include_str!("../../../examples/oracle-forecaster/workflows/prep-est.yaml"),
+            include_str!("../../../examples/oracle-forecaster/workflows/publish-edt.yaml"),
+            include_str!("../../../examples/oracle-forecaster/workflows/publish-est.yaml"),
+            include_str!("../../../examples/oracle-forecaster/workflows/send-dm-smoke.yaml"),
+        ];
+
+        for workflow in workflows {
+            parse_yaml(workflow).expect("Oracle example workflow should parse");
+        }
+    }
 }

@@ -259,6 +259,40 @@ fn unix_now_secs() -> u64 {
 }
 
 impl RestClient {
+    /// Fetch the relay signing identity advertised by its NIP-11 information
+    /// document.
+    ///
+    /// Buzz uses this key for relay-authored workflow messages and NIP-29
+    /// discovery events. Callers must fail closed when it is absent or invalid:
+    /// an ordinary client must never be able to claim relay-only attribution.
+    pub async fn relay_self(&self) -> Result<Option<String>, RelayError> {
+        let response = self
+            .http
+            .get(&self.base_url)
+            .header(reqwest::header::ACCEPT, "application/nostr+json")
+            .send()
+            .await
+            .map_err(|e| RelayError::Http(format!("NIP-11 request failed: {e}")))?;
+
+        if !response.status().is_success() {
+            return Err(RelayError::Http(format!(
+                "NIP-11 request returned HTTP {}",
+                response.status()
+            )));
+        }
+
+        let document: serde_json::Value = response
+            .json()
+            .await
+            .map_err(|e| RelayError::Http(format!("invalid NIP-11 document: {e}")))?;
+        let Some(relay_self) = document.get("self").and_then(serde_json::Value::as_str) else {
+            return Ok(None);
+        };
+        let relay_self = nostr::PublicKey::from_hex(relay_self)
+            .map_err(|e| RelayError::Http(format!("invalid NIP-11 self pubkey: {e}")))?;
+        Ok(Some(relay_self.to_hex()))
+    }
+
     /// Sign a NIP-98 HTTP Auth event (kind:27235) for the given method/URL/body.
     ///
     /// Returns the `Authorization: Nostr <base64>` header value (without the

@@ -17,6 +17,7 @@ use tracing::info;
 use uuid::Uuid;
 
 use crate::handlers::event::dispatch_persistent_event;
+use crate::handlers::side_effects::{emit_group_discovery_events, publish_dm_visibility_snapshot};
 use crate::state::AppState;
 
 /// Resolves `@Name` mentions in workflow message text to the pubkeys of the
@@ -358,6 +359,181 @@ impl ActionSink for RelayActionSink {
                 )
                 .await;
             }
+
+            Ok(event_id_hex)
+        })
+    }
+
+    fn send_dm(
+        &self,
+        community_id: CommunityId,
+        recipient_pubkey: &str,
+        text: &str,
+        author_pubkey: &str,
+    ) -> Pin<Box<dyn Future<Output = Result<String, ActionSinkError>> + Send + '_>> {
+        let recipient_pubkey = recipient_pubkey.to_owned();
+        let text = text.to_owned();
+        let author_pubkey = author_pubkey.to_owned();
+
+        Box::pin(async move {
+            let state = self
+                .state
+                .upgrade()
+                .ok_or_else(|| ActionSinkError::Database("relay is shutting down".into()))?;
+
+            if text.trim().is_empty() {
+                return Err(ActionSinkError::EmptyContent);
+            }
+
+            let author = nostr::PublicKey::from_hex(&author_pubkey).map_err(|e| {
+                ActionSinkError::InvalidInput(format!("invalid author pubkey: {e}"))
+            })?;
+            let recipient = nostr::PublicKey::from_hex(&recipient_pubkey).map_err(|e| {
+                ActionSinkError::InvalidInput(format!("invalid recipient pubkey: {e}"))
+            })?;
+            if author == recipient {
+                return Err(ActionSinkError::InvalidInput(
+                    "workflow send_dm recipient must differ from the workflow owner".into(),
+                ));
+            }
+
+            let host = state
+                .db
+                .lookup_community_host(community_id)
+                .await
+                .map_err(|e| ActionSinkError::Database(e.to_string()))?
+                .ok_or_else(|| {
+                    ActionSinkError::Database(format!(
+                        "workflow run community {community_id} is not mapped to a host"
+                    ))
+                })?;
+            let tenant = buzz_core::tenant::TenantContext::resolved(community_id, host);
+
+            let author_bytes = author.to_bytes();
+            let recipient_bytes = recipient.to_bytes();
+            let author_hex = author.to_hex();
+            let recipient_hex = recipient.to_hex();
+
+            // Buzz DMs are private participant-scoped channels. `open_dm` is
+            // idempotent by participant hash, so repeated scheduled sends reuse
+            // the same conversation rather than creating a new thread nightly.
+            let (dm_channel, was_created) = state
+                .db
+                .open_dm(
+                    tenant.community(),
+                    &[recipient_bytes.as_slice()],
+                    author_bytes.as_slice(),
+                )
+                .await
+                .map_err(|e| ActionSinkError::Database(e.to_string()))?;
+
+            if was_created {
+                metrics::counter!(
+                    "buzz_channels_created_total",
+                    "community" => tenant.host().to_owned(),
+                    "type" => "dm"
+                )
+                .increment(1);
+                state.invalidate_membership(&tenant, dm_channel.id, author_bytes.as_slice());
+                state.invalidate_membership(&tenant, dm_channel.id, recipient_bytes.as_slice());
+            }
+
+            // A scheduled DM is expected to reappear even if either participant
+            // previously hid the conversation. Refresh both persisted visibility
+            // state and the relay-signed visibility snapshots clients consume.
+            state
+                .db
+                .unhide_dm(tenant.community(), dm_channel.id, author_bytes.as_slice())
+                .await
+                .map_err(|e| ActionSinkError::Database(e.to_string()))?;
+            state
+                .db
+                .unhide_dm(
+                    tenant.community(),
+                    dm_channel.id,
+                    recipient_bytes.as_slice(),
+                )
+                .await
+                .map_err(|e| ActionSinkError::Database(e.to_string()))?;
+
+            // Discovery events are replaceable. Re-emitting them on every send
+            // repairs a prior partial failure and keeps this operation retry-safe.
+            emit_group_discovery_events(&tenant, &state, dm_channel.id)
+                .await
+                .map_err(|e| ActionSinkError::Database(e.to_string()))?;
+            publish_dm_visibility_snapshot(&tenant, &state, author_bytes.as_slice())
+                .await
+                .map_err(|e| ActionSinkError::Database(e.to_string()))?;
+            publish_dm_visibility_snapshot(&tenant, &state, recipient_bytes.as_slice())
+                .await
+                .map_err(|e| ActionSinkError::Database(e.to_string()))?;
+
+            // The relay signs workflow events, while the owner p-tag preserves
+            // attribution. The recipient p-tag is load-bearing for managed-agent
+            // wake and for recipient-scoped realtime routing.
+            let tags = vec![
+                Tag::parse(["p", &author_hex])
+                    .map_err(|e| ActionSinkError::EventBuild(format!("author p tag: {e}")))?,
+                Tag::parse(["p", &recipient_hex])
+                    .map_err(|e| ActionSinkError::EventBuild(format!("recipient p tag: {e}")))?,
+                Tag::parse(["h", &dm_channel.id.to_string()])
+                    .map_err(|e| ActionSinkError::EventBuild(format!("h tag: {e}")))?,
+                Tag::parse(["buzz:workflow", "true"])
+                    .map_err(|e| ActionSinkError::EventBuild(format!("workflow tag: {e}")))?,
+            ];
+            let event = EventBuilder::new(Kind::Custom(KIND_STREAM_MESSAGE as u16), &text)
+                .tags(tags)
+                .sign_with_keys(&state.relay_keypair)
+                .map_err(|e| ActionSinkError::EventBuild(format!("signing: {e}")))?;
+
+            let event_id_hex = event.id.to_hex();
+            let event_id_bytes = event.id.as_bytes().to_vec();
+            let event_created_at = {
+                let ts = event.created_at.as_secs() as i64;
+                chrono::DateTime::from_timestamp(ts, 0).unwrap_or_else(Utc::now)
+            };
+            let thread_meta = Some(buzz_db::event::ThreadMetadataParams {
+                event_id: &event_id_bytes,
+                event_created_at,
+                channel_id: dm_channel.id,
+                parent_event_id: None,
+                parent_event_created_at: None,
+                root_event_id: None,
+                root_event_created_at: None,
+                depth: 0,
+                broadcast: false,
+            });
+            let (stored_event, was_inserted) = state
+                .db
+                .insert_event_with_thread_metadata(
+                    tenant.community(),
+                    &event,
+                    Some(dm_channel.id),
+                    thread_meta,
+                )
+                .await
+                .map_err(|e| ActionSinkError::Database(e.to_string()))?;
+
+            if was_inserted {
+                let _ = dispatch_persistent_event(
+                    &tenant,
+                    &state,
+                    &stored_event,
+                    KIND_STREAM_MESSAGE,
+                    &author_hex,
+                    None,
+                )
+                .await;
+            }
+
+            info!(
+                event_id = %event_id_hex,
+                channel_id = %dm_channel.id,
+                author = %author_hex,
+                recipient = %recipient_hex,
+                created = was_created,
+                "Workflow SendDm: delivered private DM message"
+            );
 
             Ok(event_id_hex)
         })
@@ -707,5 +883,108 @@ mod integration_tests {
             p_tag_targets.contains(&agent_hex.as_str()),
             "mentioned member {agent_hex} must be p-tagged so it wakes; got {p_tag_targets:?}"
         );
+    }
+
+    #[tokio::test]
+    #[ignore = "requires Postgres"]
+    async fn workflow_send_dm_reuses_and_resurfaces_private_conversation() {
+        let state = test_state().await;
+
+        let owner = nostr::Keys::generate();
+        let owner_hex = owner.public_key().to_hex();
+        let recipient = nostr::Keys::generate();
+        let recipient_hex = recipient.public_key().to_hex();
+        let recipient_bytes = recipient.public_key().to_bytes().to_vec();
+
+        let host = format!("wf-dm-{}.example", uuid::Uuid::new_v4().simple());
+        let community = match state
+            .db
+            .create_community_with_owner(&host, &owner_hex)
+            .await
+            .expect("create community")
+        {
+            CreateCommunityWithOwnerResult::Created(rec) => rec.id,
+            other => panic!("expected fresh community, got {other:?}"),
+        };
+        state
+            .db
+            .ensure_user(community, &recipient_bytes)
+            .await
+            .expect("ensure recipient user row");
+
+        let sink = RelayActionSink::new(&state);
+        let first_event_id = sink
+            .send_dm(
+                community,
+                &recipient_hex,
+                "first scheduled update",
+                &owner_hex,
+            )
+            .await
+            .expect("first send_dm");
+
+        let first_dms = state
+            .db
+            .list_dms_for_user(community, &recipient_bytes, 10, None)
+            .await
+            .expect("list recipient DMs");
+        assert_eq!(first_dms.len(), 1, "one DM should be created");
+        let dm_id = first_dms[0].channel_id;
+        assert_eq!(first_dms[0].participants.len(), 2);
+
+        state
+            .db
+            .hide_dm(community, dm_id, &recipient_bytes)
+            .await
+            .expect("hide DM for recipient");
+
+        let second_event_id = sink
+            .send_dm(
+                community,
+                &recipient_hex,
+                "second scheduled update",
+                &owner_hex,
+            )
+            .await
+            .expect("second send_dm");
+        assert_ne!(first_event_id, second_event_id);
+
+        let second_dms = state
+            .db
+            .list_dms_for_user(community, &recipient_bytes, 10, None)
+            .await
+            .expect("list resurfaced recipient DMs");
+        assert_eq!(second_dms.len(), 1, "the existing DM must be reused");
+        assert_eq!(second_dms[0].channel_id, dm_id);
+        assert!(
+            !state
+                .db
+                .list_hidden_dms(community, &recipient_bytes)
+                .await
+                .expect("list hidden DMs")
+                .contains(&dm_id),
+            "scheduled delivery must resurface a previously hidden DM"
+        );
+
+        let second_event_id =
+            nostr::EventId::from_hex(&second_event_id).expect("event id should be valid hex");
+        let stored = state
+            .db
+            .get_event_by_id(community, second_event_id.as_bytes())
+            .await
+            .expect("query event")
+            .expect("event persisted");
+        assert_eq!(stored.channel_id, Some(dm_id));
+        assert_eq!(stored.event.content, "second scheduled update");
+
+        let p_tag_targets: Vec<&str> = stored
+            .event
+            .tags
+            .iter()
+            .filter(|tag| tag.as_slice().first().map(String::as_str) == Some("p"))
+            .filter_map(|tag| tag.as_slice().get(1).map(String::as_str))
+            .collect();
+        assert!(p_tag_targets.contains(&owner_hex.as_str()));
+        assert!(p_tag_targets.contains(&recipient_hex.as_str()));
     }
 }

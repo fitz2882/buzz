@@ -14,13 +14,6 @@ import type {
 
 function BackendSupportHint({ action }: { action: StepFormState["action"] }) {
   switch (action) {
-    case "send_dm":
-      return (
-        <p className="rounded-md border border-amber-500/30 bg-amber-500/10 px-2 py-1 text-xs text-amber-700">
-          Backend note: `send_dm` is not executed yet, so runs fail at this
-          step.
-        </p>
-      );
     case "set_channel_topic":
       return (
         <p className="rounded-md border border-amber-500/30 bg-amber-500/10 px-2 py-1 text-xs text-amber-700">
@@ -117,7 +110,6 @@ function StepConfigFields({
     case "send_dm":
       return (
         <div className="space-y-2">
-          <BackendSupportHint action={step.action} />
           <div className="space-y-1.5">
             <FieldLabel htmlFor={`${prefix}-to`}>To (pubkey)</FieldLabel>
             <Input

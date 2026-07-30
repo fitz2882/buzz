@@ -66,4 +66,20 @@ pub trait ActionSink: Send + Sync {
         text: &str,
         author_pubkey: &str,
     ) -> Pin<Box<dyn Future<Output = Result<String, ActionSinkError>> + Send + '_>>;
+
+    /// Send a direct message on behalf of a workflow owner.
+    ///
+    /// The relay creates or reuses Buzz's participant-hash-idempotent private
+    /// DM channel for `author_pubkey` and `recipient_pubkey`, resurfaces it for
+    /// both participants, and posts `text` as a relay-signed kind:9 event with
+    /// workflow-owner attribution.
+    ///
+    /// Returns the event ID hex string on success.
+    fn send_dm(
+        &self,
+        community_id: CommunityId,
+        recipient_pubkey: &str,
+        text: &str,
+        author_pubkey: &str,
+    ) -> Pin<Box<dyn Future<Output = Result<String, ActionSinkError>> + Send + '_>>;
 }
